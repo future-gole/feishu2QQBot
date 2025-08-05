@@ -41,7 +41,7 @@ public class BitableController {
             feishuService.sendFailureNotification(errorMsg, formattedMsg);
         }
 
-        System.out.println("发送成功");
+        log.info("发送成功");
         return "success";
     }
 
@@ -53,12 +53,11 @@ public class BitableController {
         try {
             //发送群聊
             qqService.sendAtAllMessageToQQ(formattedMsg);
+            log.info("发送成功");
         } catch (Exception e) {
             String errorMsg = "发送失败: " + e.getMessage();
             feishuService.sendFailureNotification(errorMsg, formattedMsg);
         }
-
-        System.out.println("发送成功");
         return "success";
     }
 
@@ -69,7 +68,7 @@ public class BitableController {
         //发送群聊
         qqService.sendMessageToQQ(formattedMsg);
 
-        System.out.println("发送成功");
+        log.info("发送成功");
         return "success";
     }
 

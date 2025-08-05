@@ -6,6 +6,7 @@ import com.doublez.feishu.domain.MessageSegment;
 import com.doublez.feishu.domain.QQMessagePayload;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import lombok.Setter;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.http.HttpEntity;
@@ -22,18 +23,19 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
-
+@Slf4j
 @Service
 @ConfigurationProperties(prefix = "napcatqq")
 public class QQService {
 
-    @Setter
+
+    @Value("${napcatqq.private_url}")
     private String privateUrl;
 
-    @Setter
+
+    @Value("${napcatqq.group_url}")
     private String groupUrl;
 
-    @Setter
     private List<Long> groupIds;
 
 
@@ -70,7 +72,6 @@ public class QQService {
      * @param message 可以是String文本 或 List<MessageSegment>复合消息
      */
     public void sendGroupMessageToQQ(Object message, List<Long> groupIds) {
-        List<String> errors = new ArrayList<>();
 
         for (Long groupId : groupIds) {
             try {
@@ -88,14 +89,10 @@ public class QQService {
                 TimeUnit.SECONDS.sleep(3);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                errors.add("操作中断: " + groupId);
+                log.error("操作中断: {}", groupId);
             } catch (Exception e) {
-                errors.add("群 " + groupId + " 发送失败: " + e.getClass().getSimpleName() + ": " + e.getMessage());
+                log.error("群 {} 发送失败: {}: {}", groupId, e.getClass().getSimpleName(), e.getMessage());
             }
-        }
-
-        if (!errors.isEmpty()) {
-            throw new QQMessageSendException(String.join("; ", errors));
         }
     }
 

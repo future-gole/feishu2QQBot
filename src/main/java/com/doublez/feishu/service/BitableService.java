@@ -5,15 +5,11 @@ package com.doublez.feishu.service;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.lark.oapi.Client;
-import com.lark.oapi.core.request.RequestOptions;
 import com.lark.oapi.service.bitable.v1.model.*;
 import lombok.extern.slf4j.Slf4j;
-import org.checkerframework.checker.units.qual.A;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
@@ -62,9 +58,7 @@ public class BitableService {
 
             // 3. 处理响应
             // 获取格式化消息
-//            System.out.println(resp);
             return processResponse(resp);
-//            System.out.println(formattedMsg);
 
         }catch (Exception e){
             throw new RuntimeException("查询失败", e);

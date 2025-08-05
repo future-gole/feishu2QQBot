@@ -1,0 +1,25 @@
+spring:
+  application.name: feishu
+server:
+  address: 0.0.0.0
+  # 服务端口
+  port: 18080
+logging:
+  file:
+    name: /root/java/feishu2qq/logs/myapp.log
+# 飞书应用配置
+feishu:
+  app-id: cli_a721d90be039100e
+  app-secret: z8b7hWgQNnEiQCq4hp7rBg8YYVlAY2Pz
+  app-token: DCARbhsx8afm8tsxR2lceOy5nwc
+  table-id: tblpDtLKES8UnOiR
+  webhook:
+    url: https://open.feishu.cn/open-apis/bot/v2/hook/ae8f9835-0cf5-464a-b036-21d00bb9cc92
+napcatqq:
+  private_url: http://localhost:5700/send_private_msg
+  group_url: http://localhost:5700/send_group_msg
+  group_ids:
+    - 578540475
+    - 454029265
+      #    - 187785862
+    #    - 865367822
